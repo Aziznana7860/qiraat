@@ -9,7 +9,7 @@
 #gate .ck{display:flex;gap:12px;align-items:center;font-weight:600;min-height:44px}#gate .ck input{width:24px;height:24px;accent-color:#f2d58a}#msg{min-height:1.5em;margin:0;text-align:center;font-weight:700;color:#ffd0cc}</style></head><body>
 <div id="gate"><form hidden><h1 lang="ar">قراءات</h1><label>Password<input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></label><label class="ck"><input id="see" type="checkbox">Show the password</label><label class="ck"><input id="keep" type="checkbox" checked>Stay open on this device</label><button>Open</button><p id="msg" role="alert"></p></form></div>
 <script>
-(()=>{const C={"salt": "bXEQufg4Gn5dLfL5Gc6bFw==", "it": 600000, "v": "3c4a113f"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),form=document.querySelector('#gate form');let key,map;
+(()=>{const C={"salt": "Xt7W8HT4dyyIIKUYY3AjMw==", "it": 600000, "v": "29e6bd2b"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),form=document.querySelector('#gate form');let key,map;
 const dec=async(k,f)=>{const r=await fetch('d/'+f+'?'+C.v);if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12))};
 const unzip=b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
 const idb=(m,f)=>new Promise((ok,no)=>{const o=indexedDB.open('qr-lock',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{o.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
